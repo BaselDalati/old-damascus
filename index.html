@@ -1,0 +1,22 @@
+<!DOCTYPE html><!-- © 2026 Muhammed Basel DALATI / Bimarlik. All rights reserved. --><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>دمشق القديمة | Old Damascus</title>
+<meta name="robots" content="noindex"><meta name="author" content="Muhammed Basel DALATI"><link rel="icon" href="data:,">
+<style>#w{position:fixed;inset:0;z-index:99;display:grid;place-content:center;text-align:center;gap:10px;padding:24px;background:#f7f7f7;color:#1e2646;font:17px/1.6 system-ui,"Segoe UI",Tahoma,sans-serif}#w p{margin:0}#w b{font-size:30px;line-height:1.2}#w i{display:block;width:200px;height:4px;margin:6px auto;background:#e1e3ea}#w i u{display:block;height:100%;width:0;background:#d62828}#w a{color:#d62828;font-weight:700}</style>
+<script type="importmap">{"imports":{"three":"./three.module.min.js","orbit":"./OrbitControls.js"}}</script></head><body><div id="w"><b>دمشق القديمة</b><i><u></u></i><p>عم نبني المدينة… Loading…</p></div>
+<script type="module">
+/* © 2026 Muhammed Basel DALATI / Bimarlik. All rights reserved. */
+const w=document.getElementById('w'),te=new TextEncoder(),S=new Uint8Array([244, 202, 132, 155, 40, 251, 198, 145, 125, 59, 43, 191, 183, 2, 231, 137]),sha=async(...a)=>new Uint8Array(await crypto.subtle.digest('SHA-256',await new Blob(a).arrayBuffer()));
+const hosts=()=>{const a=location.ancestorOrigins;return a?.length?[...a]:self!==top&&document.referrer?[document.referrer]:[]};
+const name=u=>{try{let h=new URL(u).hostname;if(h.endsWith('.filesusr.com'))h=h.slice(0,-13).replaceAll('-','.');return h.replace(/^www\./,'')}catch{return''}};
+const say=(...n)=>w.replaceChildren(...n),el=(t,s)=>Object.assign(document.createElement(t),{textContent:s});
+let key;for(const n of new Set(hosts().map(name)))if([...await sha('site',S,n)].slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('')=='d81cdbb00a9e2e84')key=await sha(S,n);
+if(!key){const q=el('p','This map can only be viewed on the website of Muhammed Basel DALATI.'),a=el('a','baseldalati.com');q.dir='ltr';a.href='https://www.baseldalati.com/';a.target='_top';say(el('p','هذه الخريطة تُعرض على موقع المهندس محمد باسل دالاتي فقط.'),q,a)}
+else try{const k=await crypto.subtle.importKey('raw',key,'AES-GCM',false,['decrypt']);
+const open=async(f,on)=>{const r=await fetch(f);if(!r.ok)throw Error(r.status);const rd=r.body.getReader(),c=[];let g=0;for(;;){const{done,value}=await rd.read();if(done)break;c.push(value);g+=value.length;on?.(g)}
+const b=await new Blob(c).arrayBuffer(),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12),additionalData:te.encode('© 2026 Muhammed Basel DALATI / Bimarlik')},k,b.slice(12)),u=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer(),n=new DataView(u).getUint32(0,true),d={};let o=4+n;for(const[i,l]of JSON.parse(new TextDecoder().decode(new Uint8Array(u,4,n)))){d[i]=u.slice(o,o+l);o+=l}return d};
+const bar=w.querySelector('u'),d=await open('./tour.dat',g=>bar.style.width=Math.min(100,g/298243*100)+'%');
+const t=i=>new TextDecoder().decode(d[i]);
+for(const[f,x]of[['plex-Medium.woff2','500'],['plex-Bold.woff2','700']])document.fonts.add(await new FontFace('Plex',d[f],{weight:x}).load());
+document.head.append(el('style',t('css')));document.body.insertAdjacentHTML('afterbegin',t('body'));document.addEventListener('contextmenu',e=>e.preventDefault());
+const x=URL.createObjectURL(new Blob([d.app],{type:'text/javascript'}));for(const i of['app','css','body'])delete d[i];globalThis.__d=d;globalThis.__o=open;await import(x);URL.revokeObjectURL(x);
+if(document.getElementById('load'))throw Error('3D');w.remove()}catch(e){say(el('p','تعذّر تحميل الخريطة. جرّب تحديث الصفحة.'),el('p','Could not load the map. ('+e.message+')'))}
+</script></body></html>

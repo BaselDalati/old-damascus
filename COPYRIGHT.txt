@@ -1,0 +1,11 @@
+© 2026 Muhammed Basel DALATI / Bimarlik. All rights reserved.
+جميع الحقوق محفوظة للمهندس محمد باسل دالاتي وBimarlik.
+
+The model, point cloud, own photos and texts may not be copied, extracted or reused without written permission.
+لا يجوز نسخ النموذج أو سحابة النقاط أو الصور الخاصة أو النصوص أو استخراجها أو إعادة استخدامها دون إذن خطي.
+
+Third-party material keeps its own licence and is not covered by the lines above:
+- Streets, buildings, river and gates: (c) OpenStreetMap contributors, ODbL, https://www.openstreetmap.org/copyright
+- Wikimedia Commons photos: authors and licences are listed in the map's information window.
+- three.module.min.js and OrbitControls.js: three.js, (c) three.js authors, MIT License: https://github.com/mrdoob/three.js/blob/dev/LICENSE
+- IBM Plex Sans Arabic typeface: (c) IBM Corp., SIL Open Font License 1.1
