@@ -494,7 +494,8 @@ class OrbitControls extends EventDispatcher {
 
 		function getZoomScale( delta ) {
 
-			const normalized_delta = Math.abs( delta ) / ( 100 * ( window.devicePixelRatio | 0 ) );
+			// fixed: the original divided by ( devicePixelRatio | 0 ), which is 0 when the browser is zoomed out, so one wheel notch jumped to the zoom limit
+			const normalized_delta = Math.min( Math.abs( delta ), 120 ) / 100;
 			return Math.pow( 0.95, scope.zoomSpeed * normalized_delta );
 
 		}
@@ -647,7 +648,12 @@ class OrbitControls extends EventDispatcher {
 
 		function clampDistance( dist ) {
 
-			return Math.max( scope.minDistance, Math.min( scope.maxDistance, dist ) );
+			// zoom limits (Bimarlik web models). A model that sets no limits of its own (Deir Semaan) gets 4 .. 240;
+			// a model with its own limits (Old Damascus: 90 .. 6500, smaller inside the houses) keeps them, but never further out than 5000.
+			const own = scope.maxDistance !== Infinity;
+			const lo = own ? scope.minDistance : Math.max( scope.minDistance, 4 );
+			const hi = own ? Math.min( scope.maxDistance, 5000 ) : 240;
+			return Math.max( lo, Math.min( hi, dist ) );
 
 		}
 
